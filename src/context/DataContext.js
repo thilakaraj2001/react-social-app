@@ -43,7 +43,7 @@ export const DataProvider = ({ children }) => {
     const datetime = format(new Date(), 'yyyy-MM-dd HH:mm:ss');
     const newPost = { id, title: postTitle, datetime, body: postBody };
     try {
-    const response = await api.post('/posts', newPost);
+    await api.post('/posts', newPost);
     setPosts([...posts, newPost]);
     setPostTitle('');
     setPostBody('');
@@ -56,8 +56,8 @@ export const DataProvider = ({ children }) => {
     const datetime = format(new Date(), 'yyyy-MM-dd HH:mm:ss');
     const updatedPost = { id, title: editTitle, datetime, body: editBody };
     try {
-    const response = await api.put(`/posts/${id}`, updatedPost);
-    setPosts(posts.map(post => post.id === id ? { ...response.data } : post));
+    const { data } = await api.put(`/posts/${id}`, updatedPost);
+    setPosts(posts.map(post => post.id === id ? { ...data } : post));
     setEditTitle('');
     setEditBody('');
     navigate('/'); // Navigate back to the home page after submission
@@ -68,7 +68,7 @@ export const DataProvider = ({ children }) => {
   const handleDelete = async (id) => {
     const postsList = posts.filter(post => post.id !== id);
     try{
-    const response = await api.delete(`/posts/${id}`);
+    await api.delete(`/posts/${id}`);
     setPosts(postsList);
     navigate('/'); // Navigate back to the home page after deletion
     } catch (err) {
