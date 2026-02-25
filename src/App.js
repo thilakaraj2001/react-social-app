@@ -1,4 +1,4 @@
-import logo from './logo.svg';
+
 import './App.css';
 import Header from './Header';
 import Nav from './Nav';
@@ -8,15 +8,8 @@ import PostPage from './PostPage';
 import Missing from './Missing';
 import About from './About';
 import Footer from './Footer';
-import Post from './Post';
-import PostLayout from './PostLayout';
-import { Link, Navigate, Route, Routes, useNavigate } from 'react-router-dom';
-import React, { use, useEffect, useState } from 'react';
-import { format } from 'date-fns';
-import api from './api/Posts';
+import {  Route, Routes } from 'react-router-dom';
 import EditPost from './EditPost';
-import useWindowSize from './hooks/useWindowSize';
-import useAxiosFetch from './hooks/useAxiosFetch';
 import { DataProvider } from './context/DataContext';
 
 function App() {
