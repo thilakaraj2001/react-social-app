@@ -1,4 +1,4 @@
-import React, { use, useEffect } from 'react'
+import  {  useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom';
 import { useContext } from 'react';
 import DataContext from './context/DataContext';
